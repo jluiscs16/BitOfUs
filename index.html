@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BitOfUs | Home</title>
+    <title>ABitOfUs | Home</title>
     
     <!-- Scripts -->
     <script src="https://kit.fontawesome.com/3070f50091.js" crossorigin="anonymous" defer></script>
@@ -27,69 +27,228 @@
     <header class="header">
         <div class="header__brand__container">
             <a class="header__brand" href="./index.html">
-                <img src="./assets/imgs/icons/BitOfUs.png" alt="BitOfUs Logo" class="header__logo">
+                <img src="./assets/imgs/icons/BitOfUs.png" alt="ABitOfUs Logo" class="header__logo">
                 <div class="header__info">
-                    <h1 class="header__title">BitOfUs</h1>
+                    <h1 class="header__title">ABitOfUs</h1>
                     <p class="header__subtitle">One pixel, one story.</p>
                 </div>
             </a>
         </div>
 
-        <nav class="header__navbar">
-            <button id="menu-button-open" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <nav class="header__navbar" aria-label="Navegación principal">
+            <button id="menu-button-open" class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="main-menu" aria-expanded="false">
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
-            
-            <div id="menu-overlay" class="menu-overlay"></div>
-
-            <div id="header-menu" class="header__menu" role="dialog" aria-modal="true" aria-label="Menú principal">
-                <div class="header__menu-top">
-                    <span class="header__menu-title">Menú</span>
-                    <button id="menu-button-close" class="menu-toggle menu-toggle--close" aria-label="Cerrar menú de navegación">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
-                </div>
-                
-                <ul class="header__menu-list">
-                    <li class="header__menu-item"><a class="header__menu-link" href="#">View Link</a></li>
-                    <li class="header__menu-item"><a class="header__menu-link" href="./pages/dashboard.html">Dashboard</a></li>
-                    <li class="header__menu-item"><a class="header__menu-link" href="#">Settings</a></li>
-                    <li class="header__menu-item"><a class="header__menu-link" href="./pages/auth.html">Log Out</a></li>
-                </ul>
-            </div>
         </nav>
     </header>
 
+    <div class="menu-overlay" aria-hidden="true"></div>
+
+    <aside id="main-menu" class="menu" aria-hidden="true" inert>
+        <div class="menu__header">
+            <span class="menu__title">Menu</span>
+            <button id="menu-button-close" class="menu-close" type="button" aria-label="Close navigation menu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="menu__content">
+            <section class="menu__profile menu__section" aria-labelledby="menu-profile-title">
+                <h2 id="menu-profile-title" class="menu__section-title">Profile</h2>
+
+                <div class="profile">
+                    <div class="profile__header">
+                        <img class="profile-image" src="./assets/imgs/svg/no-user.svg" alt="User profile photo">
+                        <div class="profile__info">
+                            <p class="profile__field">Name: <span>User Name</span></p>
+                            <p class="profile__field">Email: <span>username@email.com</span></p>
+                        </div>
+                    </div>
+                    <div class="profile__bottom">
+                        <button id="logout-button" class="auth-button" type="button">Log Out</button>
+                        <a href="./profile.html" class="profile__edit-link">Edit profile</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="menu__navigation menu__section" aria-labelledby="menu-navigation-title">
+                <h2 id="menu-navigation-title" class="menu__section-title">Navigation</h2>
+
+                <ul class="menu__navigation-list">
+                    <li class="menu__navigation-item">
+                        <a href="./index.html" class="menu__navigation-link">Home</a>
+                    </li>
+                    <li class="menu__navigation-item">
+                        <a href="./dashboard.html" class="menu__navigation-link">Dashboard</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="menu__preferences menu__section" aria-labelledby="menu-preferences-title">
+                <h2 id="menu-preferences-title" class="menu__section-title">Preferences</h2>
+
+                <ul class="menu__preferences-list">
+                    <li class="menu__preference-item">
+                        <label for="theme-toggle" class="menu__preference-label">Selected Theme:</label>
+                        <button id="theme-toggle" class="menu__preference-btn" type="button" aria-label="Change theme">
+                            <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+                        </button>
+                    </li>
+
+                    <li class="menu__preference-item">
+                        <label for="language-select" class="menu__preference-label">Language:</label>
+                        <select id="language-select" class="menu__preference-select">
+                            <option value="es">Español</option>
+                            <option value="en">English</option>
+                        </select>
+                    </li>
+
+                    <li class="menu__preference-item">
+                        <a href="./settings.html" class="menu__preference-link">Go to settings</a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </aside>
+
     <main class="main">
-        <section id="sesion-state-box" class="main__sesion-state">
-            <h2 class="main__sesion-title">Estado de sesión actual:</h2>
-            <p id="sesion-state" class="main__sesion-status">Verificando...</p>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <span class="hero__badge">v1.0 &bull; Personal Archive</span>
+                    <h2 id="hero-title" class="hero__title">One pixel, <span>one story.</span></h2>
+                    <p class="hero__description">
+                        A minimalist pixel-art space to capture moments, organize your days, and watch your personal timeline take shape block by block.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="./dashboard.html" class="btn btn--primary">
+                            <i class="fa-solid fa-grid-2" aria-hidden="true"></i>
+                            <span>Open Dashboard</span>
+                        </a>
+                        <a href="./profile.html" class="btn btn--secondary">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <span>View Profile</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="pixel-frame">
+                        <div class="pixel-frame__bar">
+                            <span class="pixel-frame__dot"></span>
+                            <span class="pixel-frame__dot"></span>
+                            <span class="pixel-frame__dot"></span>
+                            <span class="pixel-frame__label">story_grid.px</span>
+                        </div>
+                        <div class="pixel-grid">
+                            <span class="px px--accent"></span>
+                            <span class="px px--muted"></span>
+                            <span class="px px--soft"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px"></span>
+
+                            <span class="px px--soft"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--soft"></span>
+
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+
+                            <span class="px"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px"></span>
+
+                            <span class="px"></span>
+                            <span class="px px--muted"></span>
+                            <span class="px px--accent"></span>
+                            <span class="px px--muted"></span>
+                            <span class="px"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" aria-labelledby="features-title">
+            <div class="features__header">
+                <span class="features__eyebrow">Workflow</span>
+                <h2 id="features-title" class="section-title">How it works</h2>
+            </div>
+
+            <div class="features__grid">
+                <article class="feature-card">
+                    <div class="feature-card__top">
+                        <span class="feature-card__step">01</span>
+                        <i class="fa-solid fa-feather-pointed feature-card__icon" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="feature-card__title">Capture</h3>
+                    <p class="feature-card__text">Save small notes, milestones, and daily snapshots without noise or clutter.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-card__top">
+                        <span class="feature-card__step">02</span>
+                        <i class="fa-solid fa-layer-group feature-card__icon" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="feature-card__title">Organize</h3>
+                    <p class="feature-card__text">Keep every entry structured inside your personal dashboard and categories.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-card__top">
+                        <span class="feature-card__step">03</span>
+                        <i class="fa-solid fa-clock-rotate-left feature-card__icon" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="feature-card__title">Revisit</h3>
+                    <p class="feature-card__text">Look back at how far you have come through a clean, timeless pixel archive.</p>
+                </article>
+            </div>
         </section>
     </main>
 
+
+
     <footer class="footer">
         <div class="footer__container">
-            <div class="footer__social">
-                <ul class="footer__social-list">
-                    <li><a class="footer__social-link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-                    <li><a class="footer__social-link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
-                    <li><a class="footer__social-link" href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
-                    <li><a class="footer__social-link" href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
-                </ul>
+            <div class="footer__top">
+                <div class="footer__social">
+                    <div class="footer__brand-container">
+                        <a class="header__brand" href="./index.html">
+                            <img src="./assets/imgs/icons/BitOfUs.png" alt="ABitOfUs Logo" class="header__logo">
+                            <div class="header__info">
+                                <span class="header__title">ABitOfUs</span>
+                                <p class="header__subtitle">One pixel, one story.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <ul class="footer__social-list">
+                        <li><a class="footer__social-link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                        <li><a class="footer__social-link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+                        <li><a class="footer__social-link" href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
+                        <li><a class="footer__social-link" href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
             </div>
 
             <div class="footer__bottom">
+                <div class="footer__credits">
+                    <span class="footer__author">Made by jluiscs_ Dev</span>
+                    <span class="footer__copy">&copy; 2026 ABitOfUs. All rights reserved.</span>
+                </div>
+                
                 <ul class="footer__legal">
                     <li><a class="footer__legal-link" href="#">Legal Notice</a></li>
                     <li><a class="footer__legal-link" href="#">Privacy Policy</a></li>
                     <li><a class="footer__legal-link" href="#">Cookie Policy</a></li>
                     <li><a class="footer__legal-link" href="#">Terms and Conditions</a></li>
                 </ul>
-                
-                <div class="footer__credits">
-                    <span class="footer__author">Made by jluiscs_ Dev</span>
-                    <span class="footer__copy">&copy; 2026 BitOfUs. All rights reserved.</span>
-                </div>
             </div>
         </div>
     </footer>
