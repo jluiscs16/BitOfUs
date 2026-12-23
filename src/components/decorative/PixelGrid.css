@@ -1,0 +1,82 @@
+/* Ventana pixel-art decorativa en Hero */
+.hero__visual {
+    display: flex;
+    justify-content: center;
+}
+
+.pixel-frame {
+    width: 100%;
+    max-width: 300px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 6px 6px 0 var(--border-color);
+    overflow: hidden;
+}
+
+.pixel-frame__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 2px solid var(--border-color);
+    background-color: var(--btn-auth-bg);
+}
+
+.pixel-frame__dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+}
+
+.pixel-frame__dot:first-child {
+    background-color: var(--accent);
+}
+
+.pixel-frame__label {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.pixel-grid {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    aspect-ratio: 1 / 1;
+}
+
+.px {
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background-color: var(--bg-color);
+}
+
+.px--accent {
+    background-color: var(--accent);
+    animation: pixelPulse 3s ease-in-out infinite;
+}
+
+.px--soft {
+    background-color: var(--btn-auth-bg);
+}
+
+.px--muted {
+    background-color: var(--text-muted);
+    opacity: 0.35;
+}
+
+.px--accent:nth-child(even) {
+    animation-delay: 0.8s;
+}
+
+@keyframes pixelPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.72;
+    }
+}

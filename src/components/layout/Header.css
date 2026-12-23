@@ -1,0 +1,35 @@
+.header {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    height: 10vh;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+}
+
+.header__navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: flex;
+    background-color: transparent;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: var(--text-main);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.menu-toggle:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}

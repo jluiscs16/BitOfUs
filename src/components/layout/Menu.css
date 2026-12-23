@@ -1,0 +1,237 @@
+.menu-close {
+    display: flex;
+    background-color: transparent;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: var(--text-main);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.menu-close:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px) saturate(180%);
+    -webkit-backdrop-filter: blur(5px) saturate(180%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: var(--z-overlay);
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: clamp(320px, 28vw, 420px);
+    height: 100vh;
+    background-color: var(--header-bg);
+    border-left: 1px solid var(--border-color);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu__header {
+    min-height: 10vh;
+    display: flex;
+    padding: 1rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.menu__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.menu__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.menu__section > ul {
+    padding-left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.menu__title {
+    font-size: 1.25rem;
+}
+
+.menu__navigation-link,
+.menu__preference-link {
+    transition: color 0.2s ease;
+}
+
+.menu__navigation-link:hover,
+.menu__preference-link:hover {
+    color: var(--accent);
+}
+
+/* Profile Card */
+.profile {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.profile__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-image {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+}
+
+.profile__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.profile__field {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    word-break: break-word;
+}
+
+.profile__field span {
+    color: var(--text-main);
+}
+
+.profile__bottom {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+}
+
+.profile__bottom a,
+.profile__bottom button {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-button {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.auth-button:hover {
+    background-color: var(--btn-hover);
+}
+
+.profile__edit-link {
+    background-color: var(--btn-auth-bg);
+    color: var(--btn-auth-text);
+}
+
+.profile__edit-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Preferences */
+.menu__preference-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.menu__preference-btn,
+.menu__preference-select {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu__preference-btn:hover,
+.menu__preference-select:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Disabled menu items (coming soon) */
+button.menu__navigation-link,
+button.menu__preference-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+}
+
+.menu button:disabled,
+.menu select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.menu button:disabled:hover,
+.menu select:disabled:hover {
+    border-color: var(--border-color);
+    color: inherit;
+}
+
+.auth-button:disabled:hover {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+}
