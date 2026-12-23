@@ -1,5 +1,6 @@
 import PixelGrid from "../components/decorative/PixelGrid";
 import FeatureCard from "../components/sections/FeatureCard";
+import Button from "../components/ui/Button";
 import "./Home.css";
 
 function Home() {
@@ -19,16 +20,8 @@ function Home() {
                 block.
               </p>
               <div className="hero__actions">
-                <button type="button" className="btn btn--primary" disabled>
-                  <i className="fa-solid fa-table" aria-hidden="true"></i>
-                  {/* <span>Open Dashboard</span> */}
-                  <span>Coming soon</span>
-                </button>
-                <button type="button" className="btn btn--secondary" disabled>
-                  <i className="fa-solid fa-user" aria-hidden="true"></i>
-                  {/* <span>View Profile</span> */}
-                  <span>Coming soon</span>
-                </button>
+                <Button variant="primary" icon="fa-table" disabled>Coming soon</Button>
+                <Button variant="secondary" icon="fa-user" disabled>Coming soon</Button>
               </div>
             </div>
             <PixelGrid />
