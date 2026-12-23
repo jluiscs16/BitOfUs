@@ -1,16 +1,38 @@
-# React + Vite
+<h1 align="center">BitOfUs</h1>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS" />
+  <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white" alt="ESLint" />
+</p>
 
-Currently, two official plugins are available:
+<p align="center"><em>✨ One pixel, one story. ✨</em></p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+BitOfUs es un archivo personal de recuerdos con estética pixel-art. La idea es guardar momentos importantes y poder revivirlos después, como una colección de historias hechas de pequeños píxeles.
 
-## React Compiler
+## 🚧 Estado del proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+BitOfUs está en desarrollo. Actualmente el repositorio contiene la landing page en React, con tema claro/oscuro, menú lateral y enlaces a las redes oficiales.
 
-## Expanding the ESLint configuration
+El login, las cuentas de usuario y el dashboard para guardar recuerdos todavía están en construcción.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🌐 Redes oficiales
+
+- Instagram: [@bitofus.app](https://www.instagram.com/bitofus.app/)
+- Facebook: [Bitofus App](https://www.facebook.com/people/Bitofus-App/61597942232043/)
+- TikTok: [@bitofus.app](https://www.tiktok.com/@bitofus.app)
+- X: [@bitofusapp](https://x.com/bitofusapp)
+
+## 📄 Licencia y marca
+
+El código de BitOfUs está disponible bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Puedes verlo, estudiarlo, modificarlo y compartirlo para fines no comerciales, conservando los avisos de copyright y licencia.
+
+El uso comercial requiere permiso previo y por escrito del propietario del proyecto.
+
+El nombre **BitOfUs**, su logotipo y su identidad visual no están incluidos en la licencia del código y no pueden usarse como identidad de otro producto o servicio sin permiso previo y por escrito. Si distribuyes una versión modificada permitida por la licencia, debes cambiar el nombre y el logotipo.
+
+---
+
+Hecho por [jluiscs_](https://github.com/jluiscs16).
