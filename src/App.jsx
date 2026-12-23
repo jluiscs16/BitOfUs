@@ -1,120 +1,91 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from "react";
+import Header from "./components/layout/Header"
+import Menu from "./components/layout/Menu"
+import Footer from "./components/layout/Footer"
+import PixelGrid from "./components/decorative/PixelGrid"
+import FeatureCard from "./components/sections/FeatureCard"
+import "./App.css"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isMenuOpen, setIsMenuOpen] = useState(false); 
+  const [currentTheme, setCurrentTheme] = useState(() => localStorage.getItem("theme") === "dark" ? "dark" : "light");
+
+  function handleToggleTheme() {
+    setCurrentTheme((prev) => prev === "dark" ? "light" : "dark");
+  }
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    localStorage.setItem("theme", currentTheme);
+  }, [currentTheme]);
+
+  function handleToggleMenu() {
+    setIsMenuOpen((prev) => !prev)
+  }
+
+  function handleCloseMenu() {
+    setIsMenuOpen(false)
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <Header isOpen={isMenuOpen} onToggleMenu={handleToggleMenu}/>
+      <Menu isOpen={isMenuOpen} onCloseMenu={handleCloseMenu} onToggleTheme={handleToggleTheme} currentTheme={currentTheme}/>
+      
+      <main className="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero__container">
+            <div className="hero__content">
+              <span className="hero__badge">v1.0 &bull; Personal Archive</span>
+              <h2 id="hero-title" className="hero__title">One pixel, <span>one story.</span></h2>
+              <p className="hero__description">
+                A minimalist pixel-art space to capture moments, organize your days, and watch your personal timeline take shape block by block.
+              </p>
+              <div className="hero__actions">
+                <button type="button" className="btn btn--primary" disabled>
+                  <i className="fa-solid fa-table" aria-hidden="true"></i>
+                  {/* <span>Open Dashboard</span> */}
+                  <span>Coming soon</span>
+                </button>
+                <button type="button" className="btn btn--secondary" disabled>
+                  <i className="fa-solid fa-user" aria-hidden="true"></i>
+                  {/* <span>View Profile</span> */}
+                  <span>Coming soon</span>
+                </button>
+              </div>
+            </div>
+            <PixelGrid/>
+          </div>
+        </section>
+        <section className="features" aria-labelledby="features-title">
+          <div className="features__header">
+            <span className="features__eyebrow">Workflow</span>
+            <h2 id="features-title" className="section-title">How it works</h2>
+          </div>
+          <div className="features__grid">
+            <FeatureCard
+              step="01"
+              icon="fa-feather-pointed"
+              title="Capture"
+              text="Save small notes, milestones, and daily snapshots without noise or clutter."
+            />
+            <FeatureCard
+              step="02"
+              icon="fa-layer-group"
+              title="Organize"
+              text="Keep every entry structured inside your personal dashboard and categories."
+            />
+            <FeatureCard
+              step="03"
+              icon="fa-clock-rotate-left"
+              title="Revisit"
+              text="Look back at how far you have come through a clean, timeless pixel archive."
+            />
+          </div>
+        </section>
+      </main>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Footer/>
     </>
   )
 }
