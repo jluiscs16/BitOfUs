@@ -9,10 +9,10 @@ function Footer() {
                     <div className="footer__social">
                         <Logo/>
                         <ul className="footer__social-list">
-                            <li><a className="footer__social-link" href="#" aria-label="Instagram"><i className="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
-                            <li><a className="footer__social-link" href="#" aria-label="Facebook"><i className="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
-                            <li><a className="footer__social-link" href="#" aria-label="TikTok"><i className="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
-                            <li><a className="footer__social-link" href="#" aria-label="Twitter / X"><i className="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                            <li><a target="_blank" className="footer__social-link" href="https://www.instagram.com/bitofus.app/" aria-label="Instagram"><i className="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                            <li><a target="_blank" className="footer__social-link" href="https://www.facebook.com/people/Bitofus-App/61597942232043/" aria-label="Facebook"><i className="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+                            <li><a target="_blank" className="footer__social-link" href="https://www.tiktok.com/@bitofus.app" aria-label="TikTok"><i className="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
+                            <li><a target="_blank" className="footer__social-link" href="https://x.com/bitofusapp" aria-label="Twitter / X"><i className="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
                         </ul>
                     </div>
                 </div>
