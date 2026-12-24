@@ -1,4 +1,4 @@
-.btn {
+.button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -6,49 +6,58 @@
     padding: 0.8rem 1.4rem;
     border: 2px solid var(--border-color);
     border-radius: 8px;
+    font: inherit;
     font-size: 0.95rem;
+    text-decoration: none;
     box-shadow: 4px 4px 0 var(--border-color);
     cursor: pointer;
     transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn:hover {
+.button:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--border-color);
 }
 
-.btn:active {
+.button:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 var(--border-color);
 }
 
-.btn:disabled {
+.button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.btn:disabled:hover {
-
+.button:disabled:hover {
     transform: none;
-
     box-shadow: 4px 4px 0 var(--border-color);
-
 }
 
-.btn--primary {
+.button--primary {
     background-color: var(--btn-bg);
     color: var(--btn-text);
 }
 
-.btn--primary:hover {
+.button--primary:hover {
     background-color: var(--btn-hover);
 }
 
-.btn--secondary {
+.button--secondary {
     background-color: var(--card-bg);
     color: var(--text-main);
 }
 
-.btn--secondary:hover {
+.button--secondary:hover {
     color: var(--accent);
+}
+
+.button--full {
+    width: 100%;
+}
+
+.button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
 }
