@@ -1,5 +1,5 @@
-import Logo from "./Logo"
-import "./Header.css"
+import Logo from "../ui/Logo";
+import "./Header.css";
 
 function Header({ isOpen, onToggleMenu }) {
     return (

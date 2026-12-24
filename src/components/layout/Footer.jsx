@@ -1,5 +1,5 @@
-import Logo from "./Logo"
-import "./Footer.css"
+import Logo from "../ui/Logo";
+import "./Footer.css";
 
 function Footer() {
     return (
