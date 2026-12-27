@@ -10,29 +10,29 @@
 
 <p align="center"><em>✨ One pixel, one story. ✨</em></p>
 
-BitOfUs es un archivo personal de recuerdos con estética pixel-art. La idea es guardar momentos importantes y poder revivirlos después, como una colección de historias hechas de pequeños píxeles.
+BitOfUs is a personal memory archive with a pixel-art aesthetic. The idea is to save meaningful moments and relive them later, like a collection of stories made of tiny pixels.
 
-## 🚧 Estado del proyecto
+## 🚧 Project status
 
-BitOfUs está en desarrollo. Actualmente el repositorio contiene la landing page en React, con tema claro/oscuro, menú lateral y enlaces a las redes oficiales.
+BitOfUs is under development. The repository currently contains the React landing page, with light/dark theme, a side menu, and links to the official social accounts.
 
-El login, las cuentas de usuario y el dashboard para guardar recuerdos todavía están en construcción.
+Login, user accounts, and the dashboard for saving memories are still under construction.
 
-## 🌐 Redes oficiales
+## 🌐 Official social accounts
 
 - Instagram: [@bitofus.app](https://www.instagram.com/bitofus.app/)
 - Facebook: [Bitofus App](https://www.facebook.com/people/Bitofus-App/61597942232043/)
 - TikTok: [@bitofus.app](https://www.tiktok.com/@bitofus.app)
 - X: [@bitofusapp](https://x.com/bitofusapp)
 
-## 📄 Licencia y marca
+## 📄 License and brand
 
-El código de BitOfUs está disponible bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Puedes verlo, estudiarlo, modificarlo y compartirlo para fines no comerciales, conservando los avisos de copyright y licencia.
+The BitOfUs code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may view, study, modify, and share it for noncommercial purposes, as long as you keep the copyright and license notices.
 
-El uso comercial requiere permiso previo y por escrito del propietario del proyecto.
+Commercial use requires prior written permission from the project owner.
 
-El nombre **BitOfUs**, su logotipo y su identidad visual no están incluidos en la licencia del código y no pueden usarse como identidad de otro producto o servicio sin permiso previo y por escrito. Si distribuyes una versión modificada permitida por la licencia, debes cambiar el nombre y el logotipo.
+The **BitOfUs** name, its logo, and its visual identity are not included in the code license and may not be used as the identity of another product or service without prior written permission. If you distribute a modified version allowed by the license, you must change the name and logo.
 
 ---
 
-Hecho por [jluiscs_](https://github.com/jluiscs16).
+Made by [jluiscs_](https://github.com/jluiscs16).
