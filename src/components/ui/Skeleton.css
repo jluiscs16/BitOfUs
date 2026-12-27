@@ -1,0 +1,40 @@
+.skeleton {
+  display: block;
+  border-radius: 4px;
+  background-color: var(--border-color);
+  opacity: 0.35;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-wrap {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.skeleton-wrap__content {
+  visibility: hidden;
+}
+
+.skeleton-wrap__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
