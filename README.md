@@ -14,9 +14,13 @@ BitOfUs is a personal memory archive with a pixel-art aesthetic. The idea is to 
 
 ## 🚧 Project status
 
-BitOfUs is under development. The repository currently contains the React landing page, with light/dark theme, a side menu, and links to the official social accounts.
+BitOfUs is under development. The app currently includes the React landing
+page with light/dark theme, full English/Spanish language support, sign-up
+and login with Supabase Auth, and a protected dashboard with Overview,
+My couple, Memories, Albums, and Timeline sections.
 
-Login, user accounts, and the dashboard for saving memories are still under construction.
+Real memory data, couple invitations, and profile editing are still in
+progress.
 
 ## 🌐 Official social accounts
 
