@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { supabase } from "./lib/supabaseClient";
 import { translations } from "./i18n/translations";
 import useAuth from "./hooks/useAuth";
+import useTheme from "./hooks/useTheme";
 import Header from "./components/layout/Header";
 import Menu from "./components/layout/Menu";
 import Footer from "./components/layout/Footer";
@@ -16,13 +17,11 @@ function App() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [previousPathname, setPreviousPathname] = useState(location.pathname);
-  const [currentTheme, setCurrentTheme] = useState(() =>
-    localStorage.getItem("theme") === "dark" ? "dark" : "light",
-  );
   const [language, setLanguage] = useState(() =>
     localStorage.getItem("language") === "es" ? "es" : "en",
   );
   const { user, setUser, isAuthLoading } = useAuth();
+  const { currentTheme, handleToggleTheme } = useTheme();
 
   if (location.pathname !== previousPathname) {
     setPreviousPathname(location.pathname);
@@ -37,10 +36,6 @@ function App() {
     setIsMenuOpen(false);
   }
 
-  function handleToggleTheme() {
-    setCurrentTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  }
-
   function handleChangeLanguage(event) {
     setLanguage(event.target.value);
   }
@@ -50,12 +45,6 @@ function App() {
     setUser(null);
     setIsMenuOpen(false);
   }
-
-  // Tema: lo aplica al documento y lo guarda.
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", currentTheme);
-    localStorage.setItem("theme", currentTheme);
-  }, [currentTheme]);
 
   // Idioma: lo guarda y lo anuncia en el documento.
   useEffect(() => {
