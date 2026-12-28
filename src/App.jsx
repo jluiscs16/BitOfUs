@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabaseClient";
 import { translations } from "./i18n/translations";
 import useAuth from "./hooks/useAuth";
 import useTheme from "./hooks/useTheme";
+import useLanguage from "./hooks/useLanguage";
 import Header from "./components/layout/Header";
 import Menu from "./components/layout/Menu";
 import Footer from "./components/layout/Footer";
@@ -17,11 +18,10 @@ function App() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [previousPathname, setPreviousPathname] = useState(location.pathname);
-  const [language, setLanguage] = useState(() =>
-    localStorage.getItem("language") === "es" ? "es" : "en",
-  );
+
   const { user, setUser, isAuthLoading } = useAuth();
   const { currentTheme, handleToggleTheme } = useTheme();
+  const { language, handleChangeLanguage} = useLanguage();
 
   if (location.pathname !== previousPathname) {
     setPreviousPathname(location.pathname);
@@ -36,21 +36,11 @@ function App() {
     setIsMenuOpen(false);
   }
 
-  function handleChangeLanguage(event) {
-    setLanguage(event.target.value);
-  }
-
   async function handleLogout() {
     await supabase.auth.signOut();
     setUser(null);
     setIsMenuOpen(false);
   }
-
-  // Idioma: lo guarda y lo anuncia en el documento.
-  useEffect(() => {
-    localStorage.setItem("language", language);
-    document.documentElement.lang = language;
-  }, [language]);
 
   // Titulo de la pestana segun ruta e idioma.
   useEffect(() => {
