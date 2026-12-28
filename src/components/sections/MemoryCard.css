@@ -1,0 +1,131 @@
+.memory-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 2px solid var(--border-color);
+    border-radius: 1rem;
+    cursor: pointer;
+    background-color: var(--card-bg);
+    box-shadow: 6px 6px 0 var(--border-color);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.memory-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--border-color);
+}
+
+.memory-card__top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.25rem;
+}
+
+.memory-card__top h3 {
+    flex: 3;
+    min-width: 0;
+    width: 100%;
+    min-height: 1lh;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.memory-card__type {
+    display: block;
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(1lh + 0.5rem);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    color: var(--text-muted);
+    background-color: var(--bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.25rem 0.5rem;
+}
+
+.memory-card__text {
+    color: var(--text-muted);
+    width: 100%;
+    height: 7lh;
+    overflow: hidden;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+.memory-card__date {
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: flex;
+}
+
+.memory-card__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    margin-top: auto;
+}
+
+.memory-card__title-wrap {
+    flex: 3;
+    min-width: 0;
+    min-height: 1.5rem;
+}
+
+.memory-card__type-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.memory-card__text-wrap {
+    width: 100%;
+}
+
+.memory-card__date-wrap {
+    min-width: 12ch;
+    min-height: 1.25rem;
+}
+
+.memory-card__edit-wrap {
+    flex-shrink: 0;
+}
+
+.memory-card--loaded > * {
+    animation: memory-card-content-in 0.25s ease both;
+    animation-delay: var(--memory-card-delay, 0ms);
+}
+
+@keyframes memory-card-content-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-card--loaded > * {
+        animation: none;
+    }
+}
