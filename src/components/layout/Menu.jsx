@@ -1,79 +1,237 @@
-import noUserIcon from "../../assets/no-user.svg"
-import "./Menu.css"
+import { Link } from "react-router-dom";
+import noUserIcon from "../../assets/no-user.svg";
+import Button from "../ui/Button";
+import { translations } from "../../i18n/translations";
+import "./Menu.css";
 
-function Menu({ isOpen, onCloseMenu, onToggleTheme, currentTheme}) {
-    return (
-        <>
-            <div className={`menu-overlay ${isOpen ? "active" : ""}`} aria-hidden="true" onClick={onCloseMenu}></div>
-            
-            <aside id="main-menu" className={`menu ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen} inert={!isOpen}>
-                <div className="menu__header">
-                    <span className="menu__title">Menu</span>
-                    <button id="menu-button-close" className="menu-close" type="button" aria-label="Close navigation menu" onClick={(e) => {e.currentTarget.blur();onCloseMenu();}}>
-                        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
+function Menu({
+  user,
+  isOpen,
+  onCloseMenu,
+  onLogout,
+  onToggleTheme,
+  currentTheme,
+  language,
+  onChangeLanguage,
+}) {
+  const t = translations[language];
+  return (
+    <>
+      <div
+        className={`menu__overlay ${isOpen ? "menu__overlay--active" : ""}`}
+        aria-hidden="true"
+        onClick={onCloseMenu}
+      ></div>
+
+      <aside
+        id="menu"
+        className={`menu ${isOpen ? "menu--open" : ""}`}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <div className="menu__header">
+          <span className="menu__title">{t.menu.title}</span>
+          <button
+            id="menu-close-button"
+            className="menu__close-button"
+            type="button"
+            aria-label={t.menu.closeNavigationMenu}
+            onClick={(e) => {
+              e.currentTarget.blur();
+              onCloseMenu();
+            }}
+          >
+            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div className="menu__content">
+          {user && (
+            <section
+              className="menu__profile menu__section"
+              aria-labelledby="menu-profile-title"
+            >
+              <h2 id="menu-profile-title" className="menu__section-title">
+                {t.menu.profile}
+              </h2>
+
+              <div className="menu__profile-card">
+                <div className="menu__profile-header">
+                  <img
+                    src={noUserIcon}
+                    className="menu__profile-image"
+                    alt={t.menu.userProfilePhoto}
+                  />
+                  <div className="menu__profile-info">
+                    <p className="menu__profile-field">
+                      {t.menu.name}:{" "}
+                      <span className="menu__profile-value">{t.menu.userName}</span>
+                    </p>
+                    <p className="menu__profile-field">
+                      {t.common.email}:{" "}
+                      <span className="menu__profile-value">{user.email}</span>
+                    </p>
+                  </div>
                 </div>
-
-                <div className="menu__content">
-                    <section className="menu__profile menu__section" aria-labelledby="menu-profile-title">
-                        <h2 id="menu-profile-title" className="menu__section-title">Profile</h2>
-
-                        <div className="profile">
-                            <div className="profile__header">
-                                <img src={noUserIcon} className="profile-image" alt="User profile photo"/>
-                                <div className="profile__info">
-                                    <p className="profile__field">Name: <span>User Name</span></p>
-                                    <p className="profile__field">Email: <span>username@email.com</span></p>
-                                </div>
-                            </div>
-                            <div className="profile__bottom">
-                                <button id="logout-button" className="auth-button" type="button" disabled title="Coming soon">Log Out</button>
-                                <button type="button" className="profile__edit-link" disabled title="Coming soon">Edit profile</button>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section className="menu__navigation menu__section" aria-labelledby="menu-navigation-title">
-                        <h2 id="menu-navigation-title" className="menu__section-title">Navigation</h2>
-
-                        <ul className="menu__navigation-list">
-                            <li className="menu__navigation-item">
-                                <a href="#header" className="menu__navigation-link" onClick={onCloseMenu}>Home</a>
-                            </li>
-                            <li className="menu__navigation-item">
-                                <button type="button" className="menu__navigation-link" disabled title="Coming soon">Dashboard</button>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <section className="menu__preferences menu__section" aria-labelledby="menu-preferences-title">
-                        <h2 id="menu-preferences-title" className="menu__section-title">Preferences</h2>
-
-                        <ul className="menu__preferences-list">
-                            <li className="menu__preference-item">
-                                <label htmlFor="theme-toggle" className="menu__preference-label">Selected Theme:</label>
-                                <button id="theme-toggle" className="menu__preference-btn" type="button" aria-label="Change theme" onClick={onToggleTheme}>
-                                    <i id="theme-icon" className={currentTheme === "light" ? "fa-solid fa-sun" : "fa-solid fa-moon"} aria-hidden="true"></i>
-                                </button>
-                            </li>
-
-                            <li className="menu__preference-item">
-                                <label htmlFor="language-select" className="menu__preference-label">Language:</label>
-                                <select id="language-select" className="menu__preference-select" disabled title="Coming soon">
-                                    <option value="es">Español</option>
-                                    <option value="en">English</option>
-                                </select>
-                            </li>
-
-                            <li className="menu__preference-item">
-                                <button type="button" className="menu__preference-link" disabled title="Coming soon">Go to settings</button>
-                            </li>
-                        </ul>
-                    </section>
+                <div className="menu__profile-actions">
+                  <Button
+                    id="menu-logout-button"
+                    className="menu__logout-button"
+                    variant="primary"
+                    icon="fa-right-from-bracket"
+                    onClick={onLogout}
+                  >
+                    {t.common.logOut}
+                  </Button>
+                  <Button
+                    className="menu__edit-profile-button"
+                    variant="secondary"
+                    icon="fa-pen"
+                    disabled
+                  >
+                    {t.menu.editProfile}
+                  </Button>
                 </div>
-            </aside>
-        </>
-    )
+              </div>
+            </section>
+          )}
+
+          <section
+            className="menu__navigation menu__section"
+            aria-labelledby="menu-navigation-title"
+          >
+            <h2 id="menu-navigation-title" className="menu__section-title">
+              {t.menu.navigation}
+            </h2>
+
+            <ul className="menu__navigation-list">
+              <li className="menu__navigation-item">
+                <Link
+                  to="/"
+                  className="menu__navigation-link"
+                  onClick={onCloseMenu}
+                >
+                  <i
+                    className="fa-solid fa-house menu__navigation-icon"
+                    aria-hidden="true"
+                  ></i>
+                  {t.common.home}
+                </Link>
+              </li>
+              {!user && (
+                <li className="menu__navigation-item">
+                  <Link
+                    to="/login"
+                    className="menu__navigation-link"
+                    onClick={onCloseMenu}
+                  >
+                    <i
+                      className="fa-solid fa-right-to-bracket menu__navigation-icon"
+                      aria-hidden="true"
+                    ></i>
+                    {t.common.logIn}
+                  </Link>
+                </li>
+              )}
+              {user && (
+                <li className="menu__navigation-item">
+                  <Link
+                    to="/dashboard"
+                    className="menu__navigation-link"
+                    onClick={onCloseMenu}
+                  >
+                    <i
+                      className="fa-solid fa-table-cells-large menu__navigation-icon"
+                      aria-hidden="true"
+                    ></i>
+                    {t.common.dashboard}
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </section>
+
+          <section
+            className="menu__preferences menu__section"
+            aria-labelledby="menu-preferences-title"
+          >
+            <h2 id="menu-preferences-title" className="menu__section-title">
+              {t.menu.preferences}
+            </h2>
+
+            <ul className="menu__preferences-list">
+              <li className="menu__preference-item">
+                <label
+                  htmlFor="menu-theme-toggle"
+                  className="menu__preference-label"
+                >
+                  <i
+                    className="fa-solid fa-circle-half-stroke menu__navigation-icon"
+                    aria-hidden="true"
+                  ></i>
+                  {t.menu.selectedTheme}:
+                </label>
+                <button
+                  id="menu-theme-toggle"
+                  className="menu__preference-button"
+                  type="button"
+                  aria-label={t.menu.changeTheme}
+                  onClick={onToggleTheme}
+                >
+                  <i
+                    id="menu-theme-icon"
+                    className={
+                      currentTheme === "light"
+                        ? "fa-solid fa-sun"
+                        : "fa-solid fa-moon"
+                    }
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </li>
+
+              <li className="menu__preference-item">
+                <label
+                  htmlFor="menu-language-select"
+                  className="menu__preference-label"
+                >
+                  <i
+                    className="fa-solid fa-earth menu__navigation-icon"
+                    aria-hidden="true"
+                  ></i>
+                  {t.menu.language}:
+                </label>
+                <select
+                  id="menu-language-select"
+                  className="menu__preference-select"
+                  value={language}
+                  onChange={onChangeLanguage}
+                >
+                  <option value="en">English</option>
+                  <option value="es">Spanish</option>
+                </select>
+              </li>
+
+              <li className="menu__preference-item">
+                <button
+                  type="button"
+                  className="menu__preference-link"
+                  disabled
+                  title={t.common.comingSoon}
+                >
+                  <i
+                    className="fa-solid fa-gear menu__navigation-icon"
+                    aria-hidden="true"
+                  ></i>
+                  {t.menu.goToSettings}
+                </button>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </aside>
+    </>
+  );
 }
 
 export default Menu;

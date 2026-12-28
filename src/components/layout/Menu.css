@@ -1,4 +1,4 @@
-.menu-close {
+.menu__close-button {
     display: flex;
     background-color: transparent;
     align-items: center;
@@ -10,12 +10,12 @@
     transition: color 0.2s ease, transform 0.1s ease;
 }
 
-.menu-close:hover {
+.menu__close-button:hover {
     color: var(--accent);
     transform: scale(1.1);
 }
 
-.menu-overlay {
+.menu__overlay {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.5);
@@ -28,7 +28,7 @@
     z-index: var(--z-overlay);
 }
 
-.menu-overlay.active {
+.menu__overlay--active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -50,13 +50,13 @@
     flex-direction: column;
 }
 
-.menu.is-open {
+.menu--open {
     transform: translateX(0);
     visibility: visible;
 }
 
 .menu__header {
-    min-height: 10vh;
+    min-height: 15vh;
     display: flex;
     padding: 1rem 1.5rem;
     align-items: center;
@@ -79,7 +79,8 @@
     gap: 0.75rem;
 }
 
-.menu__section > ul {
+.menu__navigation-list,
+.menu__preferences-list {
     padding-left: 0.75rem;
     display: flex;
     flex-direction: column;
@@ -93,7 +94,16 @@
 
 .menu__navigation-link,
 .menu__preference-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     transition: color 0.2s ease;
+}
+
+.menu__navigation-icon {
+    width: 1.25rem;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 .menu__navigation-link:hover,
@@ -102,7 +112,7 @@
 }
 
 /* Profile Card */
-.profile {
+.menu__profile-card {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -112,14 +122,14 @@
     gap: 1rem;
 }
 
-.profile__header {
+.menu__profile-header {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 1rem;
 }
 
-.profile-image {
+.menu__profile-image {
     width: 72px;
     height: 72px;
     object-fit: cover;
@@ -128,31 +138,30 @@
     border-radius: 50%;
 }
 
-.profile__info {
+.menu__profile-info {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     min-width: 0;
 }
 
-.profile__field {
+.menu__profile-field {
     font-size: 0.9rem;
     color: var(--text-muted);
     word-break: break-word;
 }
 
-.profile__field span {
+.menu__profile-value {
     color: var(--text-main);
 }
 
-.profile__bottom {
+.menu__profile-actions {
     display: flex;
     flex-direction: row;
     gap: 0.75rem;
 }
 
-.profile__bottom a,
-.profile__bottom button {
+.menu__profile-actions .button {
     flex: 1;
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--border-color);
@@ -163,21 +172,21 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.auth-button {
+.menu__logout-button {
     background-color: var(--btn-bg);
     color: var(--btn-text);
 }
 
-.auth-button:hover {
+.menu__logout-button:hover {
     background-color: var(--btn-hover);
 }
 
-.profile__edit-link {
+.menu__edit-profile-button {
     background-color: var(--btn-auth-bg);
     color: var(--btn-auth-text);
 }
 
-.profile__edit-link:hover {
+.menu__edit-profile-button:hover {
     border-color: var(--accent);
     color: var(--accent);
 }
@@ -191,7 +200,13 @@
     gap: 0.75rem;
 }
 
-.menu__preference-btn,
+.menu__preference-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.menu__preference-button,
 .menu__preference-select {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -202,7 +217,7 @@
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.menu__preference-btn:hover,
+.menu__preference-button:hover,
 .menu__preference-select:hover {
     border-color: var(--accent);
     color: var(--accent);
@@ -231,7 +246,7 @@ button.menu__preference-link {
     color: inherit;
 }
 
-.auth-button:disabled:hover {
+.menu__logout-button:disabled:hover {
     background-color: var(--btn-bg);
     color: var(--btn-text);
 }
