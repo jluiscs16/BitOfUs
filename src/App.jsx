@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { supabase } from "./lib/supabaseClient";
 import { translations } from "./i18n/translations";
+import useAuth from "./hooks/useAuth";
 import Header from "./components/layout/Header";
 import Menu from "./components/layout/Menu";
 import Footer from "./components/layout/Footer";
@@ -21,8 +22,7 @@ function App() {
   const [language, setLanguage] = useState(() =>
     localStorage.getItem("language") === "es" ? "es" : "en",
   );
-  const [user, setUser] = useState(null);
-  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const { user, setUser, isAuthLoading } = useAuth();
 
   if (location.pathname !== previousPathname) {
     setPreviousPathname(location.pathname);
@@ -50,23 +50,6 @@ function App() {
     setUser(null);
     setIsMenuOpen(false);
   }
-
-  // Sesion: revisa si ya hay una guardada y escucha cambios.
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
-      setIsAuthLoading(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      setIsAuthLoading(false);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   // Tema: lo aplica al documento y lo guarda.
   useEffect(() => {
