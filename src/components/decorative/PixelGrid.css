@@ -1,10 +1,10 @@
 /* Ventana pixel-art decorativa en Hero */
-.hero__visual {
+.pixel-grid__wrapper {
     display: flex;
     justify-content: center;
 }
 
-.pixel-frame {
+.pixel-grid__frame {
     width: 100%;
     max-width: 300px;
     background-color: var(--card-bg);
@@ -14,7 +14,7 @@
     overflow: hidden;
 }
 
-.pixel-frame__bar {
+.pixel-grid__frame-bar {
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -23,24 +23,24 @@
     background-color: var(--btn-auth-bg);
 }
 
-.pixel-frame__dot {
+.pixel-grid__frame-dot {
     width: 10px;
     height: 10px;
     border: 1px solid var(--border-color);
     background-color: var(--card-bg);
 }
 
-.pixel-frame__dot:first-child {
+.pixel-grid__frame-dot:first-child {
     background-color: var(--accent);
 }
 
-.pixel-frame__label {
+.pixel-grid__frame-label {
     margin-left: auto;
     font-size: 0.75rem;
     color: var(--text-muted);
 }
 
-.pixel-grid {
+.pixel-grid__cells {
     padding: 1.5rem;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -48,31 +48,31 @@
     aspect-ratio: 1 / 1;
 }
 
-.px {
+.pixel-grid__cell {
     border: 1px solid var(--border-color);
     border-radius: 3px;
     background-color: var(--bg-color);
 }
 
-.px--accent {
+.pixel-grid__cell--accent {
     background-color: var(--accent);
-    animation: pixelPulse 3s ease-in-out infinite;
+    animation: pixel-grid-pulse 3s ease-in-out infinite;
 }
 
-.px--soft {
+.pixel-grid__cell--soft {
     background-color: var(--btn-auth-bg);
 }
 
-.px--muted {
+.pixel-grid__cell--muted {
     background-color: var(--text-muted);
     opacity: 0.35;
 }
 
-.px--accent:nth-child(even) {
+.pixel-grid__cell--accent:nth-child(even) {
     animation-delay: 0.8s;
 }
 
-@keyframes pixelPulse {
+@keyframes pixel-grid-pulse {
     0%, 100% {
         opacity: 1;
     }
