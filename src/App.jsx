@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { supabase } from "./lib/supabaseClient";
 import { translations } from "./i18n/translations";
 import useAuth from "./hooks/useAuth";
+import useProfile from "./hooks/useProfile";
 import useTheme from "./hooks/useTheme";
 import useLanguage from "./hooks/useLanguage";
 import Header from "./components/layout/Header";
@@ -11,6 +12,7 @@ import Footer from "./components/layout/Footer";
 import LoadingScreen from "./components/ui/LoadingScreen";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
 
 function App() {
@@ -20,6 +22,7 @@ function App() {
   const [previousPathname, setPreviousPathname] = useState(location.pathname);
 
   const { user, setUser, isAuthLoading } = useAuth();
+  const { profile } = useProfile(user);
   const { currentTheme, handleToggleTheme } = useTheme();
   const { language, handleChangeLanguage} = useLanguage();
 
@@ -59,6 +62,7 @@ function App() {
       <Header isOpen={isMenuOpen} onToggleMenu={handleToggleMenu} language={language} />
       <Menu
         user={user}
+        profile={profile}
         isOpen={isMenuOpen}
         onCloseMenu={handleCloseMenu}
         onLogout={handleLogout}
@@ -78,6 +82,18 @@ function App() {
               <Navigate to="/dashboard" replace />
             ) : (
               <Login language={language} />
+            )
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            isAuthLoading ? (
+              <LoadingScreen language={language} />
+            ) : user ? (
+              <Profile language={language} />
+            ) : (
+              <Navigate to="/login" replace />
             )
           }
         />

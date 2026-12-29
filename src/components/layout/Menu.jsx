@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import noUserIcon from "../../assets/no-user.svg";
 import Button from "../ui/Button";
 import { translations } from "../../i18n/translations";
@@ -6,6 +6,7 @@ import "./Menu.css";
 
 function Menu({
   user,
+  profile,
   isOpen,
   onCloseMenu,
   onLogout,
@@ -15,6 +16,7 @@ function Menu({
   onChangeLanguage,
 }) {
   const t = translations[language];
+  const navigate = useNavigate();
   return (
     <>
       <div
@@ -65,7 +67,9 @@ function Menu({
                   <div className="menu__profile-info">
                     <p className="menu__profile-field">
                       {t.menu.name}:{" "}
-                      <span className="menu__profile-value">{t.menu.userName}</span>
+                      <span className="menu__profile-value">
+                        {profile?.display_name ?? profile?.username ?? t.menu.userName}
+                      </span>
                     </p>
                     <p className="menu__profile-field">
                       {t.common.email}:{" "}
@@ -86,10 +90,10 @@ function Menu({
                   <Button
                     className="menu__edit-profile-button"
                     variant="secondary"
-                    icon="fa-pen"
-                    disabled
+                    icon="fa-circle-user"
+                    onClick={() => navigate("/profile")}
                   >
-                    {t.menu.editProfile}
+                    {t.common.viewProfile}
                   </Button>
                 </div>
               </div>
